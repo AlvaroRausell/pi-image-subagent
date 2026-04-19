@@ -9,6 +9,17 @@
     "url": "git+https://github.com/AlvaroRausell/pi-image-subagent.git"
   },
   "homepage": "https://github.com/AlvaroRausell/pi-image-subagent#readme",
+  "bugs": {
+    "url": "https://github.com/AlvaroRausell/pi-image-subagent/issues"
+  },
+  "files": [
+    "analyze-image",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "peerDependencies": {
     "@mariozechner/pi-coding-agent": "*",
     "@sinclair/typebox": "*"
