@@ -1,5 +1,7 @@
 # pi-image-subagent
 
+[![npm version](https://img.shields.io/npm/v/pi-image-subagent)](https://www.npmjs.com/package/pi-image-subagent)
+
 A [Pi](https://github.com/badlogic/pi-mono) extension that gives **non-vision models the ability to analyze images** by delegating to a vision-capable subagent.
 
 If you're running a model that can't see images — a code model, a small local model, anything without image input support — this extension adds an `analyze_image` tool that your agent can call to hand off image analysis to a model that *can* see.
