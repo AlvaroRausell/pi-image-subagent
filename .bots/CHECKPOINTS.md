@@ -8,8 +8,8 @@
 
 - **Project**: pi-image-subagent
 - **Started**: 2026-04-15
-- **Last session log**: 2026-04-19 publish-npm-package
-- **Status**: Extension implemented; npm package metadata cleaned up, publish blocked pending npm auth capable of publishing
+- **Last session log**: 2026-04-19 add-publish-workflow
+- **Status**: Extension implemented; npm package metadata cleaned up and GitHub Actions release workflow added, publish still depends on valid npm auth/token
 
 ---
 
@@ -36,6 +36,7 @@
 7. **Standalone extension**: Independent of existing subagent extension
 8. **No auto-resize**: Pass images through as-is
 9. **Publish contents**: Restrict npm package contents via `package.json#files` so only distributable extension files are published
+10. **Release automation**: Publish from GitHub Actions on version tags and create/update the matching GitHub release automatically
 
 ---
 
@@ -43,6 +44,6 @@
 
 - Does `--tools read` work as a Pi CLI flag? (Used by the existing subagent extension, should be fine)
 - Will the vision model reliably call `read` on the images? (Mitigated by explicit system prompt)
-- NPM publish requires a different auth method/token (current auth cannot publish; npm returned E403 requiring 2FA or a bypass-enabled granular token)
+- NPM publish requires a valid `NPM_TOKEN` secret with permission to publish (previous local auth hit npm E403 due to 2FA / token scope restrictions)
 
 ---

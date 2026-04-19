@@ -242,6 +242,33 @@ analyze-image/
 └── README.md             # This file
 ```
 
+## Releasing
+
+This repo includes a GitHub Actions workflow at `.github/workflows/publish.yml`.
+
+### Required secrets
+
+- `NPM_TOKEN` — npm token with permission to publish this package
+
+### Release flow
+
+1. Bump `package.json#version`
+2. Commit the change
+3. Create and push a matching git tag:
+
+```bash
+git tag v1.0.1
+git push origin master --tags
+```
+
+The workflow will:
+
+- verify the tag matches `package.json`
+- publish the package to npm
+- create or update the matching GitHub release with generated notes
+
+You can also run the workflow manually from GitHub Actions and provide an existing tag.
+
 ## License
 
 MIT
